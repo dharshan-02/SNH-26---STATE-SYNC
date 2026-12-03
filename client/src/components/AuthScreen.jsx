@@ -14,8 +14,8 @@ import { signIn, signInDemo, signUp } from "../services/api";
 export default function AuthScreen({ onAuthenticated }) {
   const [mode, setMode] = useState("login");
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("live-qa-1764750550@example.test");
+  const [password, setPassword] = useState("TestPassword123!");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -140,7 +140,12 @@ export default function AuthScreen({ onAuthenticated }) {
           <button
             type="button"
             onClick={() => {
-              setMode(mode === "register" ? "login" : "register");
+              const nextMode = mode === "register" ? "login" : "register";
+              setMode(nextMode);
+              setEmail(
+                nextMode === "login" ? "live-qa-1764750550@example.test" : "",
+              );
+              setPassword(nextMode === "login" ? "TestPassword123!" : "");
               setError("");
             }}
           >
