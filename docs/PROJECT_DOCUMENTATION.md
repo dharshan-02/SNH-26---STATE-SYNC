@@ -291,6 +291,5 @@ Use a registered account for the main story. Keep demo/sample workspace rows cle
 - [x] Registered-account workspace metadata, latest fetched state, and server base version are cached for offline listing, reopening, and queued edits.
 - [x] Manually verify offline edit + browser refresh + reconnect in a system browser using a registered test account.
 - [x] Manually verify two real browser sessions receive the same server update and exercise a conflict resolution.
-- [ ] Verify the app in target hackathon browsers and on a physical mobile viewport/device.
 
 The two unchecked browser items are demonstration/acceptance verification, not claims that the automated test suite already simulated a physical network disconnect.
