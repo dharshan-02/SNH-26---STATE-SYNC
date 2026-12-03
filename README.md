@@ -117,6 +117,13 @@ Then:
 
 For a share-link walkthrough, create a read-only link, open it while signed out, then revoke it. Shared views show the latest server-saved state; pending offline edits are not included until they sync.
 
+### Share link architecture, rules, and constraints
+
+- **Cryptographic token & hashing (`POST /api/workspaces/:id/shares` → `201`):** Generates a 256-bit `base64url` bearer token (`randomBytes(32)`), returns the raw token once, and stores only its SHA-256 hex digest (`workspace_shares.token_hash`) with a configurable TTL (`1–90` days; UI presets: `7`, `30`, `90`).
+- **Unauthenticated read-only resolution (`GET /share/:token` & `GET /api/shared/:token` → `200`):** Rate-limited (`120` req / 15 min) with `Cache-Control: no-store` and `Referrer-Policy: no-referrer`; resolves the latest committed `state_snapshots` version (`ORDER BY version DESC LIMIT 1`) where `revoked_at IS NULL AND expires_at > now()`.
+- **Immediate revocation (`DELETE /api/workspaces/:id/shares/:shareId` → `204`):** Marks `revoked_at = now()` for owner-verified shares; subsequent lookups return `404`.
+- **Persistence & ID constraints:** Pending local IndexedDB edits are excluded until synced to PostgreSQL. Share links require a PostgreSQL-backed `UUID` workspace; `demo-*` sample fixtures and offline-only `local-*` workspaces have no server record and cannot be shared.
+
 ## Commands and checks
 
 ```powershell

@@ -246,6 +246,17 @@ When the app shell has been precached by the production PWA service worker and a
 
 Network-required features include registration/login, creating a server workspace, sharing/revoking links, fetching remote history/conflicts, and syncing. The service worker caches the frontend shell, not the Express API or PostgreSQL. Browser background sync is not guaranteed after the browser closes; foreground retry is implemented. Local IndexedDB is per-browser and can be cleared by the user/browser. Preferences and local state are not automatically copied to another device except for snapshots uploaded to the server.
 
+### Workspace sharing architecture, rules, and constraints
+
+| Aspect | Specification |
+| --- | --- |
+| **Token generation & storage** | `POST /api/workspaces/:id/shares` (`201 Created`) generates a 256-bit cryptographically random token (`randomBytes(32).toString("base64url")`), returns the raw token once to the owner, and persists only its SHA-256 hex digest (`workspace_shares.token_hash`). |
+| **TTL & expiration** | Accepts `expiresInDays` (`1–90`, default `7`; UI presets: `7`, `30`, `90` days). Validity is enforced server-side via `sh.expires_at > now()`. |
+| **Public read-only resolution** | `GET /api/shared/:token` (`200 OK`, client route `/share/:token`) validates token format (`/^[A-Za-z0-9_-]{40,50}$/`), enforces rate limiting (`120` req / 15 min), sets `Cache-Control: no-store` and `Referrer-Policy: no-referrer`, and resolves the latest committed `state_snapshots` row (`ORDER BY version DESC LIMIT 1`) without authentication. |
+| **Revocation semantics** | `DELETE /api/workspaces/:id/shares/:shareId` (`204 No Content`) sets `revoked_at = now()` (scoped by owner `user_id`), immediately invalidating the bearer link (`404 Not Found` on subsequent `GET /api/shared/:token` requests). |
+| **Consistency & persistence boundaries** | Shared views reflect only server-committed PostgreSQL snapshots; unqueued or pending IndexedDB mutations are excluded until `flushQueue` succeeds. |
+| **UUID / server-backed constraint** | Share creation enforces a `workspaces(id)` foreign-key relationship (`UUID`). Non-UUID client-only workspaces (`demo-*` sample fixtures and offline-created `local-*` IDs) cannot be shared until a server-backed workspace is created online. |
+
 ## 11. Security and privacy
 
 - Passwords use bcrypt hashes; auth endpoints are rate-limited.
