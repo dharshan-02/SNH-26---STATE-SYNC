@@ -1,0 +1,270 @@
+/* Quiet, purposeful motion used across the ContinuityOS interface. */
+@keyframes continuity-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes continuity-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes continuity-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes continuity-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(4deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(4deg);
+  }
+}
+
+@keyframes continuity-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 25%);
+  }
+  55% {
+    box-shadow: 0 0 0 5px rgb(34 197 94 / 0%);
+  }
+}
+
+/* A short stagger gives each route a clear entrance without delaying content. */
+.content > * {
+  animation: continuity-enter 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.content > :nth-child(2) {
+  animation-delay: 35ms;
+}
+.content > :nth-child(3) {
+  animation-delay: 70ms;
+}
+.content > :nth-child(4) {
+  animation-delay: 105ms;
+}
+.content > :nth-child(5) {
+  animation-delay: 140ms;
+}
+.content > :nth-child(6) {
+  animation-delay: 175ms;
+}
+.content > :nth-child(n + 7) {
+  animation-delay: 200ms;
+}
+
+.auth-brand {
+  animation: continuity-enter 500ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.auth-card {
+  animation: continuity-pop 580ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.auth-icon,
+.profile-avatar,
+.conflict-clear-icon {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.auth-icon:hover,
+.profile-avatar:hover,
+.conflict-clear-icon:hover {
+  transform: translateY(-2px) rotate(-3deg);
+  box-shadow: 0 8px 18px rgb(49 95 206 / 14%);
+}
+
+.brand-mark {
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 240ms ease;
+}
+
+.brand:hover .brand-mark,
+.public-share-brand:hover .brand-mark {
+  transform: translateY(-1px) rotate(-4deg);
+  box-shadow: 0 5px 14px rgb(49 95 206 / 22%);
+}
+
+.nav-item,
+.icon,
+.avatar,
+.btn,
+.link,
+.add-row,
+.tabs button,
+.edit-tabs button,
+.settings-nav button,
+.history-actions button,
+.help,
+.task-check,
+.toggle,
+.search-option,
+.share-revoke,
+.resolve-option,
+.workspace-row {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.nav-item:hover {
+  transform: translateX(2px);
+}
+.nav-item.active {
+  box-shadow: inset 3px 0 0 var(--cobalt);
+}
+
+.btn:hover,
+.auth-submit:hover,
+.demo-submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgb(49 95 206 / 16%);
+}
+
+.btn:active,
+.auth-submit:active,
+.demo-submit:active,
+.icon:active,
+.avatar:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.icon:hover,
+.avatar:hover {
+  transform: translateY(-1px);
+}
+
+.card,
+.workspace-tile,
+.resolve-option,
+.profile-main-card,
+.profile-account-card,
+.settings-nav,
+.settings-card,
+.device-table,
+.history-card {
+  transition:
+    border-color 200ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.workspace-tile:hover,
+.resolve-option:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgb(23 32 51 / 9%);
+}
+
+.stats .stat:hover,
+.overview-grid > .card:hover,
+.lower > .card:hover,
+.history-card:hover,
+.profile-main-card:hover,
+.profile-account-card:hover,
+.device-table:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgb(23 32 51 / 7%);
+}
+
+.search:focus-within,
+.profile-field input:focus,
+.field input:focus,
+.share-expiry select:focus,
+.context-field select:focus {
+  border-color: #8db1ff;
+  box-shadow: 0 0 0 3px rgb(49 95 206 / 10%);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.search-suggestions {
+  transform-origin: top right;
+  animation: continuity-pop 180ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.backdrop {
+  animation: continuity-fade 170ms ease both;
+  backdrop-filter: blur(3px);
+}
+
+.modal {
+  transform-origin: center;
+  animation: continuity-pop 230ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.toast {
+  animation: continuity-pop 230ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.hero-art .art-window {
+  animation: continuity-float 5s ease-in-out infinite;
+}
+.ready i,
+.mini-sync > i,
+.device-row em,
+.conflict-hero > em i,
+.conflict-clear-tag i {
+  animation: continuity-pulse 2.5s ease-out infinite;
+}
+
+.progress u,
+.project-info u {
+  transition: width 550ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.public-share-main {
+  animation: continuity-enter 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@media (hover: none) {
+  .workspace-tile:hover,
+  .resolve-option:hover,
+  .stats .stat:hover,
+  .overview-grid > .card:hover,
+  .lower > .card:hover,
+  .history-card:hover,
+  .profile-main-card:hover,
+  .profile-account-card:hover,
+  .device-table:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

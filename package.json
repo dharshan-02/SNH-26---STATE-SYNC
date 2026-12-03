@@ -1,0 +1,18 @@
+{
+  "name": "continuityos",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "npm --workspace client run dev -- --host 0.0.0.0",
+    "dev:server": "npm --workspace server run dev",
+    "build": "npm --workspace client run build",
+    "test": "npm --workspace server test && npm --workspace client run test",
+    "test:integration": "npm --workspace server run test:integration",
+    "start": "npm --workspace server start",
+    "db:migrate": "npm --workspace server run migrate",
+    "db:seed": "npm --workspace server run seed"
+  },
+  "devDependencies": { "concurrently": "^9.1.2" }
+}
